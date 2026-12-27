@@ -47,7 +47,7 @@ class TesseraeClient:
         self.timeout = timeout
 
     def _request_json(self, path: str, *, method: str = "GET", body: dict[str, Any] | None = None, auth: bool = True) -> dict[str, Any]:
-        headers = {"User-Agent": "tesserae-s2s-python-sdk/1.0.0"}
+        headers = {"User-Agent": "tesserae-s2s-python-sdk/1.2.0"}
         if auth:
             if not self.api_key:
                 raise ValueError("api_key (or TESSERAE_EVAL_KEY env var) is required for authenticated endpoints.")
@@ -76,7 +76,7 @@ class TesseraeClient:
         dest.parent.mkdir(parents=True, exist_ok=True)
         req = urllib.request.Request(
             f"{self.base_url}/v1/eval/{rel}",
-            headers={"Authorization": f"Bearer {self.api_key}", "User-Agent": "tesserae-s2s-python-sdk/1.0.0"},
+            headers={"Authorization": f"Bearer {self.api_key}", "User-Agent": "tesserae-s2s-python-sdk/1.2.0"},
         )
         with urllib.request.urlopen(req, timeout=self.timeout) as resp, dest.open("wb") as fh:
             while True:
@@ -166,9 +166,31 @@ class TesseraeClient:
             df = df[df["variable"] == variable]
         return df.reset_index(drop=True)
 
+    def load_stress_scenarios(
+        self,
+        *,
+        scenario_id: str | None = None,
+        region_id: str | None = None,
+        variable: str | None = None,
+        refresh: bool = False,
+    ) -> pd.DataFrame:
+        """Load TesseraeV4 causal counterfactual regime stress-test scenarios
+        (El Niño +2σ, La Niña -2σ, MJO Convective Surge +2σ, Polar Vortex SSW +2σ)
+        computed via 5-seed spherical bottleneck latent steering across all 17 corridors."""
+        df = pq.read_table(
+            self.fetch_file("verticals/counterfactual_stress_scenarios_live_2026.parquet", refresh=refresh)
+        ).to_pandas()
+        if scenario_id:
+            df = df[df["scenario_id"] == scenario_id]
+        if region_id:
+            df = df[df["region_id"] == region_id]
+        if variable:
+            df = df[df["variable"] == variable]
+        return df.reset_index(drop=True)
+
     def load_vertical(self, slice_name: str, *, refresh: bool = False) -> pd.DataFrame:
         """Load any vertical Parquet slice (e.g., 'ons_brazil_smap_scenarios', 'latam_ag_biofuels_cerrado',
         'us_datacenter_grid_risk', 'parametric_ils_triggers', 'mjo_ts_indicators',
-        'physical_quantiles_live_2026', or paid 'hub_finetuned_live_2026')."""
+        'physical_quantiles_live_2026', 'counterfactual_stress_scenarios_live_2026', or paid 'hub_finetuned_live_2026')."""
         fname = slice_name if slice_name.endswith(".parquet") else f"{slice_name}.parquet"
         return pq.read_table(self.fetch_file(f"verticals/{fname}", refresh=refresh)).to_pandas()

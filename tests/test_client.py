@@ -33,3 +33,35 @@ def test_load_physical_quantiles_offline(tmp_path: Path):
     df = client.load_physical_quantiles(region_id="HUB_US_HH", variable="tas")
     assert len(df) == 1
     assert float(df.iloc[0]["hdd65_weekly_anom_p50"]) == 8.4
+
+
+def test_load_stress_scenarios_offline(tmp_path: Path):
+    vdir = tmp_path / "verticals"
+    vdir.mkdir(parents=True)
+    tbl = pa.Table.from_pylist([
+        {
+            "scenario_id": "EL_NINO_AMPLIFY_PLUS2S",
+            "region_id": "CORR_BR_HYDRO_SE",
+            "variable": "tas",
+            "lead_window_id": "W1_D19_25",
+            "base_p_q5": 0.2688,
+            "steered_p_q5": 0.3020,
+            "delta_p_q5": 0.0332,
+            "stress_signal_tag": "HEAT_WARM_TAIL_UP",
+        },
+        {
+            "scenario_id": "LA_NINA_PIVOT_MINUS2S",
+            "region_id": "CORR_PANAMA",
+            "variable": "pr",
+            "lead_window_id": "W1_D19_25",
+            "base_p_q1": 0.0829,
+            "steered_p_q1": 0.0817,
+            "delta_p_q1": -0.0012,
+            "stress_signal_tag": "NEUTRAL_PRECIP",
+        },
+    ])
+    pq.write_table(tbl, vdir / "counterfactual_stress_scenarios_live_2026.parquet")
+    client = TesseraeClient(local_sandbox_dir=tmp_path)
+    df = client.load_stress_scenarios(scenario_id="EL_NINO_AMPLIFY_PLUS2S", region_id="CORR_BR_HYDRO_SE")
+    assert len(df) == 1
+    assert df.iloc[0]["stress_signal_tag"] == "HEAT_WARM_TAIL_UP"
