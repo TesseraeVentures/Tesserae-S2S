@@ -150,8 +150,25 @@ class TesseraeClient:
             df = df[df["region_id"] == region_id]
         return df.reset_index(drop=True)
 
+    def load_physical_quantiles(
+        self,
+        *,
+        region_id: str | None = None,
+        variable: str | None = None,
+        refresh: bool = False,
+    ) -> pd.DataFrame:
+        """Load calibrated physical-unit P10/P25/P50/P75/P90 anomalies (°C, mm/wk, hPa),
+        weekly HDD65/CDD65 anomalies, and precipitation % of Normal (ENA hydro proxy)."""
+        df = pq.read_table(self.fetch_file("verticals/physical_quantiles_live_2026.parquet", refresh=refresh)).to_pandas()
+        if region_id:
+            df = df[df["region_id"] == region_id]
+        if variable:
+            df = df[df["variable"] == variable]
+        return df.reset_index(drop=True)
+
     def load_vertical(self, slice_name: str, *, refresh: bool = False) -> pd.DataFrame:
         """Load any vertical Parquet slice (e.g., 'ons_brazil_smap_scenarios', 'latam_ag_biofuels_cerrado',
-        'us_datacenter_grid_risk', 'parametric_ils_triggers', 'mjo_ts_indicators', or paid 'hub_finetuned_live_2026')."""
+        'us_datacenter_grid_risk', 'parametric_ils_triggers', 'mjo_ts_indicators',
+        'physical_quantiles_live_2026', or paid 'hub_finetuned_live_2026')."""
         fname = slice_name if slice_name.endswith(".parquet") else f"{slice_name}.parquet"
         return pq.read_table(self.fetch_file(f"verticals/{fname}", refresh=refresh)).to_pandas()

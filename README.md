@@ -23,9 +23,9 @@ pip install git+https://github.com/TesseraeVentures/Tesserae-S2S.git
 Or install directly from your authenticated sandbox wheel:
 
 ```bash
-curl -sH "Authorization: Bearer $TESSERAE_EVAL_KEY" -o tesserae_s2s-1.0.0-py3-none-any.whl \
-  https://weather.tesserae.finance/v1/eval/sdk/tesserae_s2s-1.0.0-py3-none-any.whl
-pip install tesserae_s2s-1.0.0-py3-none-any.whl
+curl -sH "Authorization: Bearer $TESSERAE_EVAL_KEY" -o tesserae_s2s-1.1.0-py3-none-any.whl \
+  https://weather.tesserae.finance/v1/eval/sdk/tesserae_s2s-1.1.0-py3-none-any.whl
+pip install tesserae_s2s-1.1.0-py3-none-any.whl
 ```
 
 ---
@@ -60,8 +60,9 @@ df_loyo = client.load_loyo_hindcast(
     as_of=datetime(2025, 12, 31, 0, 0, tzinfo=timezone.utc),
 )
 
-# 3. Load live Thursday 00Z Arrow IPC + vertical Parquet slices
+# 3. Load live Thursday 00Z Arrow IPC, physical-unit quantiles (°C/HDD/CDD/% Normal) & vertical Parquet slices
 df_live = client.load_live_releases()
+df_phys = client.load_physical_quantiles(region_id="HUB_US_HH", variable="tas")
 df_ons = client.load_vertical("ons_brazil_smap_scenarios")
 df_ils = client.load_vertical("parametric_ils_triggers")
 

@@ -3,4 +3,4 @@
 from .client import TesseraeClient, verify_webhook_signature
 
 __all__ = ["TesseraeClient", "verify_webhook_signature"]
-__version__ = "1.0.0"
+__version__ = "1.1.0"
