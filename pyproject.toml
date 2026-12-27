@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tesserae-s2s"
+version = "1.0.0"
+description = "Official zero-dependency-core Python client for TESSERAE-S2S institutional sub-seasonal weather feeds (Parquet, Arrow IPC, strict as_of filtering & HMAC webhook verification)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Tesserae Ventures", email = "ben@tesserae.finance" }]
+dependencies = [
+    "pyarrow>=14.0.0",
+    "pandas>=2.0.0",
+]
+
+[project.optional-dependencies]
+polars = ["polars>=1.0.0"]
+
+[project.urls]
+Homepage = "https://weather.tesserae.finance"
+Repository = "https://github.com/TesseraeVentures/Tesserae-S2S"
+Documentation = "https://weather.tesserae.finance/#docs"
+Research = "https://weather.tesserae.finance/blog/"
+OpenAPI = "https://weather.tesserae.finance/v1/openapi.json"
+Status = "https://weather.tesserae.finance/v1/status"

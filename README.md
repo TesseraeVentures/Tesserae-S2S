@@ -1,0 +1,79 @@
+# `tesserae-s2s` — Official Python Client SDK
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-c9843e.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-38a3b8.svg)](pyproject.toml)
+[![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI-3.1-4e7fa3.svg)](https://weather.tesserae.finance/v1/openapi.json)
+[![Live SLA Status](https://img.shields.io/badge/SLA-/v1/status-067647.svg)](https://weather.tesserae.finance/v1/status)
+
+Lightweight, MIT-licensed, zero-IP Python client for **[TESSERAE-S2S](https://weather.tesserae.finance)** calibrated Days 19–32 (Weeks 3–4) sub-seasonal weather intelligence feeds.
+
+- **Immutable WORM Streaming:** Pulls ZSTD Parquet and Apache Arrow IPC directly via `TESSERAE_EVAL_KEY` (45-day sandbox or 365-day production) with automatic local disk caching.
+- **Fail-Closed Point-in-Time (`as_of`) Filtering:** Guarantees `input_cutoff_utc <= published_utc <= as_of` across every hindcast and live release row.
+- **Signed Webhook Verification:** Constant-time HMAC-SHA256 verification (`X-Tesserae-Signature`) for simultaneous Thursday `00Z` & Monday `00Z` commits.
+- **Zero Auth Public Telemetry:** Inspect live `/v1/status` SLA uptime, `/v1/public/scorecard` rolling DJF 2026–2027 public `TesseraeV2` verification, `/v1/public/corridor-audit` 20-year LOYO benchmarks, and `/v1/regions` GeoJSON polygons with zero API key required.
+
+---
+
+## Installation
+
+```bash
+pip install git+https://github.com/TesseraeVentures/Tesserae-S2S.git
+```
+
+Or install directly from your authenticated sandbox wheel:
+
+```bash
+curl -sH "Authorization: Bearer $TESSERAE_EVAL_KEY" -o tesserae_s2s-1.0.0-py3-none-any.whl \
+  https://weather.tesserae.finance/v1/eval/sdk/tesserae_s2s-1.0.0-py3-none-any.whl
+pip install tesserae_s2s-1.0.0-py3-none-any.whl
+```
+
+---
+
+## Quickstart (Zero-Auth Public Telemetry)
+
+```python
+import json, urllib.request
+
+for ep in ("/v1/status", "/v1/public/scorecard", "/v1/public/brief"):
+    with urllib.request.urlopen(f"https://weather.tesserae.finance{ep}") as r:
+        data = json.loads(r.read())
+        print(ep, "->", list(data.keys())[:5])
+```
+
+## Quickstart (45-Day Institutional Evaluation Sandbox)
+
+```python
+import os
+from datetime import datetime, timezone
+from tesserae_s2s import TesseraeClient, verify_webhook_signature
+
+client = TesseraeClient(api_key=os.environ["TESSERAE_EVAL_KEY"])
+
+# 1. Inspect SHA-256 locked model manifest, SLA status & desk entitlements
+print(client.manifest()["model_version_locked"])
+print(client.account())
+
+# 2. Load 20-year all-season LOYO hindcast (strictly point-in-time filtered)
+df_loyo = client.load_loyo_hindcast(
+    region_id="CORR_BR_HYDRO_SE",
+    as_of=datetime(2025, 12, 31, 0, 0, tzinfo=timezone.utc),
+)
+
+# 3. Load live Thursday 00Z Arrow IPC + vertical Parquet slices
+df_live = client.load_live_releases()
+df_ons = client.load_vertical("ons_brazil_smap_scenarios")
+df_ils = client.load_vertical("parametric_ils_triggers")
+
+# 4. Verify incoming signed release webhook
+ok = verify_webhook_signature(raw_body_bytes, headers["X-Tesserae-Signature"], signing_secret)
+```
+
+---
+
+## Machine-Readable Discovery & Research
+- **Research Blog (Zero-JS HTML):** https://weather.tesserae.finance/blog/
+- **OpenAPI 3.1 Spec:** https://weather.tesserae.finance/v1/openapi.json
+- **LLM & Agent Discovery:** https://weather.tesserae.finance/llms.txt · https://weather.tesserae.finance/.well-known/agent-card.json
+- **Request 45-Day Read-Only Sandbox:** https://weather.tesserae.finance/#sandbox · `sales@tesserae.finance`
+- **Security & Vendor Intake:** `security@tesserae.finance`
