@@ -47,7 +47,7 @@ class TesseraeClient:
         self.timeout = timeout
 
     def _request_json(self, path: str, *, method: str = "GET", body: dict[str, Any] | None = None, auth: bool = True) -> dict[str, Any]:
-        headers = {"User-Agent": "tesserae-s2s-python-sdk/1.2.0"}
+        headers = {"User-Agent": "tesserae-s2s-python-sdk/1.3.0"}
         if auth:
             if not self.api_key:
                 raise ValueError("api_key (or TESSERAE_EVAL_KEY env var) is required for authenticated endpoints.")
@@ -76,7 +76,7 @@ class TesseraeClient:
         dest.parent.mkdir(parents=True, exist_ok=True)
         req = urllib.request.Request(
             f"{self.base_url}/v1/eval/{rel}",
-            headers={"Authorization": f"Bearer {self.api_key}", "User-Agent": "tesserae-s2s-python-sdk/1.2.0"},
+            headers={"Authorization": f"Bearer {self.api_key}", "User-Agent": "tesserae-s2s-python-sdk/1.3.0"},
         )
         with urllib.request.urlopen(req, timeout=self.timeout) as resp, dest.open("wb") as fh:
             while True:
@@ -194,3 +194,46 @@ class TesseraeClient:
         'physical_quantiles_live_2026', 'counterfactual_stress_scenarios_live_2026', or paid 'hub_finetuned_live_2026')."""
         fname = slice_name if slice_name.endswith(".parquet") else f"{slice_name}.parquet"
         return pq.read_table(self.fetch_file(f"verticals/{fname}", refresh=refresh)).to_pandas()
+
+    def score_weather_var(
+        self,
+        assets: list[dict[str, Any]],
+        *,
+        portfolio_name: str = "Institutional Portfolio",
+        window: str = "W1",
+        n_draws: int = 1024,
+    ) -> dict[str, Any]:
+        """Score arbitrary `(lat, lon, fair_value_usd, sector)` sites via TesseraeV7.1 (90m DEM + Student-t df=6 Spatial Copula)."""
+        return self._request_json(
+            "/v1/weather-var/score",
+            method="POST",
+            body={"portfolio_name": portfolio_name, "window": window, "n_draws": n_draws, "assets": assets},
+            auth=True,
+        )
+
+    def score_weather_var_14d(
+        self,
+        assets: list[dict[str, Any]],
+        *,
+        portfolio_name: str = "Institutional Portfolio",
+        n_draws: int = 1024,
+    ) -> dict[str, Any]:
+        """Score full Days 19–32 (W1 + W2) persistent stress & back-to-back 2-week breach risk via TesseraeV7.2."""
+        return self._request_json(
+            "/v1/weather-var/score-14d",
+            method="POST",
+            body={"portfolio_name": portfolio_name, "window": "W1", "n_draws": n_draws, "assets": assets},
+            auth=True,
+        )
+
+    def continuity_readiness(self) -> dict[str, Any]:
+        """Inspect zero-auth Operational Continuity & 30-Day Founder-Absence ODD Scorecard."""
+        return self._request_json("/v1/ops/continuity-readiness", method="GET", auth=False)
+
+    def clock_metrics(self) -> dict[str, Any]:
+        """Inspect zero-auth 1648 Capital Operational Delivery & DQ Board Scorecard."""
+        return self._request_json("/v1/ops/clock-metrics", method="GET", auth=False)
+
+    def evaluate_quote(self, **kwargs: Any) -> dict[str, Any]:
+        """Evaluate transparent multi-desk & Weather VaR rate-card pricing via Dual-Test Deal Desk."""
+        return self._request_json("/v1/commercial/quote", method="POST", body=kwargs, auth=False)

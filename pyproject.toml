@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tesserae-s2s"
-version = "1.2.0"
+version = "1.3.0"
 description = "Official zero-dependency-core Python client for TESSERAE-S2S institutional sub-seasonal weather feeds (Parquet, Arrow IPC, strict as_of filtering & HMAC webhook verification)."
 readme = "README.md"
 license = { text = "MIT" }
