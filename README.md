@@ -74,6 +74,15 @@ ok = verify_webhook_signature(raw_body_bytes, headers["X-Tesserae-Signature"], s
 
 ---
 
+## Independent Verification (`ECMWF AI Weather Quest` + Google Research `weatherbenchX` + Zero-Leak Commit–Reveal)
+
+Tesserae provides dual-benchmark verification without exposing proprietary `TesseraeV6` weights or live alpha:
+
+- **Pre-Event SHA-256 Commit–Reveal Registry:** [audit/V6_COMMIT_REVEAL_AUDIT.md](audit/V6_COMMIT_REVEAL_AUDIT.md) · [audit/v6_commit_hashes.json](audit/v6_commit_hashes.json) (`63` DJF 2026 NetCDFs notarized pre-event; strict 40-day post-settlement embargo; verify revealed NDA bundles with `python3 audit/verify_commit_reveal.py --verify --reveal-dir <dir>`).
+- **Unmodified Google Research `weatherbenchX` Scorecard:** [audit/wbx_verification_latest.md](audit/wbx_verification_latest.md) · [audit/verify_with_weatherbenchx.py](audit/verify_with_weatherbenchx.py) — independently audited on `Days 19–32` across all 13 settled 2026 Thursdays (`WBX Fair CRPSS +0.1151` W1 / `+0.0923` W2, `Spread-Skill 0.986`, `Tail BSS +0.1956`, `ACC +0.4521`, `Max REV +0.2476`, `-70%` tail calibration error vs Raw EC46).
+
+---
+
 ## Machine-Readable Discovery & Research
 - **Research Blog (Zero-JS HTML):** https://weather.tesserae.finance/blog/
 - **OpenAPI 3.1 Spec:** https://weather.tesserae.finance/v1/openapi.json

@@ -1,0 +1,523 @@
+{
+  "schema_version": "tesserae_v6_commit_reveal_v1",
+  "generated_utc": "2026-12-30T00:13:07.226751+00:00",
+  "as_of_date": "2026-12-30",
+  "embargo_days": 40,
+  "zero_leak_guarantee": "Contains ONLY cryptographic SHA-256 digests, filenames, byte sizes, and timestamps. Zero forecast values, signals, or model weights.",
+  "total_weeks": 7,
+  "total_files": 63,
+  "registry_master_root_sha256": "78a5165a4c2fc6944b3229c487f4af25773814d50732f9510337bdc261ff3a16",
+  "weeks": {
+    "2026-11-12": {
+      "init_date": "2026-11-12",
+      "model": "TesseraeV6",
+      "reveal_eligible_date": "2026-12-22",
+      "embargo_status": "SETTLED_REVEAL_ELIGIBLE",
+      "file_count": 9,
+      "week_root_sha256": "e0611f401dc9facca35d4f0c4370cc4b7f3257cf3cf63b8456a2e15eb485faf6",
+      "files": {
+        "MJO_20261112_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "MJO",
+          "window": "p1",
+          "size_bytes": 9736,
+          "sha256": "99299d035b2d511ff0037a159e9ecd644186abf6adc2bdb041dea5fc2e032fcb",
+          "committed_utc": "2026-12-29T23:24:44.072635+00:00"
+        },
+        "TS_20261112_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "TS",
+          "window": "p1",
+          "size_bytes": 9312,
+          "sha256": "58ae905a3370c15f12533665df173be31c76bef641e6256c1a032863ab76a49a",
+          "committed_utc": "2026-12-29T23:24:48.070219+00:00"
+        },
+        "TS_20261112_p2_Tesserae_TesseraeV6.nc": {
+          "variable": "TS",
+          "window": "p2",
+          "size_bytes": 9312,
+          "sha256": "47a7d933e3cf38061dd2c3e5416fcba9faeea74ac5671e6927c763baa9a66cb2",
+          "committed_utc": "2026-12-29T23:24:48.134069+00:00"
+        },
+        "mslp_20261112_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "mslp",
+          "window": "p1",
+          "size_bytes": 592698,
+          "sha256": "7fb0bd17cf3759859a1a4eb6fb037e53a624080aa4ebe83c3436ed0ba94eef57",
+          "committed_utc": "2026-12-29T23:24:40.409151+00:00"
+        },
+        "mslp_20261112_p2_Tesserae_TesseraeV6.nc": {
+          "variable": "mslp",
+          "window": "p2",
+          "size_bytes": 592698,
+          "sha256": "01b6b8814d9a5548b463d00b11afddbad45fedbb6eca9f8630d9b09d7744d4df",
+          "committed_utc": "2026-12-29T23:24:42.603981+00:00"
+        },
+        "pr_20261112_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "pr",
+          "window": "p1",
+          "size_bytes": 592698,
+          "sha256": "f5842901b76a6f497c07a88558ae2047de8c5aac03f13f476ea7a4060bcedc19",
+          "committed_utc": "2026-12-29T23:24:41.075599+00:00"
+        },
+        "pr_20261112_p2_Tesserae_TesseraeV6.nc": {
+          "variable": "pr",
+          "window": "p2",
+          "size_bytes": 592698,
+          "sha256": "5ddc49768527bcacad737af060fa8dea43e156f81dba58a83b30e84f7c6016fa",
+          "committed_utc": "2026-12-29T23:24:43.202085+00:00"
+        },
+        "tas_20261112_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "tas",
+          "window": "p1",
+          "size_bytes": 592698,
+          "sha256": "959b219856c9e6068401d96cc7d2b127c6adc207ffe7b8d9f4b80a2f38a6f056",
+          "committed_utc": "2026-12-29T23:24:39.830919+00:00"
+        },
+        "tas_20261112_p2_Tesserae_TesseraeV6.nc": {
+          "variable": "tas",
+          "window": "p2",
+          "size_bytes": 592698,
+          "sha256": "d02114b127b92debcac4025c350e6ec678274bb3448e53a1663c132e458e4fef",
+          "committed_utc": "2026-12-29T23:24:42.178080+00:00"
+        }
+      }
+    },
+    "2026-11-19": {
+      "init_date": "2026-11-19",
+      "model": "TesseraeV6",
+      "reveal_eligible_date": "2026-12-29",
+      "embargo_status": "SETTLED_REVEAL_ELIGIBLE",
+      "file_count": 9,
+      "week_root_sha256": "0947674729c54de124bec662f9edaf728d6406c6fc753fdeaa23d60633706ab7",
+      "files": {
+        "MJO_20261119_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "MJO",
+          "window": "p1",
+          "size_bytes": 9736,
+          "sha256": "606223b7b94bc25f8e5afc6be6b890af27cab03f674a14257ce5697f278c7b3b",
+          "committed_utc": "2026-12-29T23:25:05.244002+00:00"
+        },
+        "TS_20261119_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "TS",
+          "window": "p1",
+          "size_bytes": 9312,
+          "sha256": "b86c6e3a91bde1e73ec3afcc02903392c85d0621521590f2ac0a8a4ffa4402cb",
+          "committed_utc": "2026-12-29T23:25:08.676830+00:00"
+        },
+        "TS_20261119_p2_Tesserae_TesseraeV6.nc": {
+          "variable": "TS",
+          "window": "p2",
+          "size_bytes": 9312,
+          "sha256": "7b4c5621aec32720760239528ddeebc3de9d858f230a3a3a3cfc0ac107f45102",
+          "committed_utc": "2026-12-29T23:25:08.750614+00:00"
+        },
+        "mslp_20261119_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "mslp",
+          "window": "p1",
+          "size_bytes": 592698,
+          "sha256": "c2d4709bc21a213da4991ecbd3c4a51d2e603385da2d1e05f40359dcbe5811a2",
+          "committed_utc": "2026-12-29T23:25:01.934304+00:00"
+        },
+        "mslp_20261119_p2_Tesserae_TesseraeV6.nc": {
+          "variable": "mslp",
+          "window": "p2",
+          "size_bytes": 592698,
+          "sha256": "54442492b10b73ee04f9e0733ae14c86602f708c13b99ddbcdccfc32cfcdc9ac",
+          "committed_utc": "2026-12-29T23:25:03.965400+00:00"
+        },
+        "pr_20261119_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "pr",
+          "window": "p1",
+          "size_bytes": 592698,
+          "sha256": "97d24df6fb6ba4016ebff6f467648122af8128e7d988010b065248f47a1aff9d",
+          "committed_utc": "2026-12-29T23:25:02.503167+00:00"
+        },
+        "pr_20261119_p2_Tesserae_TesseraeV6.nc": {
+          "variable": "pr",
+          "window": "p2",
+          "size_bytes": 592698,
+          "sha256": "e6b18d6c60759665c39254281ac08f3a10aa807edbfd1f010fa458e5e91ec3cb",
+          "committed_utc": "2026-12-29T23:25:04.503816+00:00"
+        },
+        "tas_20261119_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "tas",
+          "window": "p1",
+          "size_bytes": 592698,
+          "sha256": "dc06793c8bca07fc2a61b2de2404b4305f62257981f95e7de03505f96a13d437",
+          "committed_utc": "2026-12-29T23:25:01.508107+00:00"
+        },
+        "tas_20261119_p2_Tesserae_TesseraeV6.nc": {
+          "variable": "tas",
+          "window": "p2",
+          "size_bytes": 592698,
+          "sha256": "14ffaf93f3d079d839b6bbfee395545da30c8720495d4698c31f70c4feb8ad61",
+          "committed_utc": "2026-12-29T23:25:03.565083+00:00"
+        }
+      }
+    },
+    "2026-11-26": {
+      "init_date": "2026-11-26",
+      "model": "TesseraeV6",
+      "reveal_eligible_date": "2027-01-05",
+      "embargo_status": "EMBARGOED_LIVE_ALPHA",
+      "file_count": 9,
+      "week_root_sha256": "9e99cb85109eb92ee08858cd864cf12a1f559f187f5b85ed8d62f46f8fd9f8f7",
+      "files": {
+        "MJO_20261126_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "MJO",
+          "window": "p1",
+          "size_bytes": 9736,
+          "sha256": "20b1289b6eb7e57a1f31c30d54df0c3c57359df9bb57b5b141c32f7aeb2e046e",
+          "committed_utc": "2026-12-29T23:25:23.906213+00:00"
+        },
+        "TS_20261126_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "TS",
+          "window": "p1",
+          "size_bytes": 9312,
+          "sha256": "e05994f6a3dde4135dbc671b88d4b72e1569c966e9806b00d941f3f3655e481e",
+          "committed_utc": "2026-12-29T23:25:27.340479+00:00"
+        },
+        "TS_20261126_p2_Tesserae_TesseraeV6.nc": {
+          "variable": "TS",
+          "window": "p2",
+          "size_bytes": 9312,
+          "sha256": "82ae5a70ca72f196485d59b268342c0e82276d559f172685cfc47b5856466d23",
+          "committed_utc": "2026-12-29T23:25:27.408632+00:00"
+        },
+        "mslp_20261126_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "mslp",
+          "window": "p1",
+          "size_bytes": 592698,
+          "sha256": "530e69a44e2d805beb2efdeacc5d5653aa8eadbb967c78baf1cc25a68254b993",
+          "committed_utc": "2026-12-29T23:25:20.633114+00:00"
+        },
+        "mslp_20261126_p2_Tesserae_TesseraeV6.nc": {
+          "variable": "mslp",
+          "window": "p2",
+          "size_bytes": 592698,
+          "sha256": "42e8021512478f40baa40ad6317648638bac5dc3cad6026d7b3bc4cfbbe891fc",
+          "committed_utc": "2026-12-29T23:25:22.674228+00:00"
+        },
+        "pr_20261126_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "pr",
+          "window": "p1",
+          "size_bytes": 592698,
+          "sha256": "f1ef20b1db0dc446af76ca683360cc83bc224bc451f72a6f54a92c6a1afa7870",
+          "committed_utc": "2026-12-29T23:25:21.216639+00:00"
+        },
+        "pr_20261126_p2_Tesserae_TesseraeV6.nc": {
+          "variable": "pr",
+          "window": "p2",
+          "size_bytes": 592698,
+          "sha256": "448e9d2bcb94bbe97a9300e9341ad5834a667d489657a23cc21ded7b343524f6",
+          "committed_utc": "2026-12-29T23:25:23.213800+00:00"
+        },
+        "tas_20261126_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "tas",
+          "window": "p1",
+          "size_bytes": 592698,
+          "sha256": "c70a1c0b7e39cf79f0ebc27cec43c3a669ffd47a6280712b232c5fc62949b96f",
+          "committed_utc": "2026-12-29T23:25:20.198219+00:00"
+        },
+        "tas_20261126_p2_Tesserae_TesseraeV6.nc": {
+          "variable": "tas",
+          "window": "p2",
+          "size_bytes": 592698,
+          "sha256": "89edcb9a561b8b9be68b862305268a1c01780064a07d095161ac4e6d279b900c",
+          "committed_utc": "2026-12-29T23:25:22.272851+00:00"
+        }
+      }
+    },
+    "2026-12-03": {
+      "init_date": "2026-12-03",
+      "model": "TesseraeV6",
+      "reveal_eligible_date": "2027-01-12",
+      "embargo_status": "EMBARGOED_LIVE_ALPHA",
+      "file_count": 9,
+      "week_root_sha256": "46319ecbe564a3805aa112bb79291a5071541f321ffe646fce15e7b1b9dabe9b",
+      "files": {
+        "MJO_20261203_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "MJO",
+          "window": "p1",
+          "size_bytes": 9736,
+          "sha256": "a44a0875407c3396a80ea71e8259fa9a48c562727167612c9246d608fa3cfa05",
+          "committed_utc": "2026-12-29T23:25:42.604048+00:00"
+        },
+        "TS_20261203_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "TS",
+          "window": "p1",
+          "size_bytes": 9312,
+          "sha256": "fc8e9e3078accda42da04950e469a5087920bc170bc2ec4acf33d40721311d6e",
+          "committed_utc": "2026-12-29T23:25:46.062903+00:00"
+        },
+        "TS_20261203_p2_Tesserae_TesseraeV6.nc": {
+          "variable": "TS",
+          "window": "p2",
+          "size_bytes": 9312,
+          "sha256": "bf51d4174fc7ae639189b0b7e155c0c02cfc8e7360de013931299f1d2ef5a829",
+          "committed_utc": "2026-12-29T23:25:46.126415+00:00"
+        },
+        "mslp_20261203_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "mslp",
+          "window": "p1",
+          "size_bytes": 592698,
+          "sha256": "6b8fc5bc36c147e8c022d9fd4bb441d2a8b4717bdebc6b667df037979bdaacc0",
+          "committed_utc": "2026-12-29T23:25:39.415567+00:00"
+        },
+        "mslp_20261203_p2_Tesserae_TesseraeV6.nc": {
+          "variable": "mslp",
+          "window": "p2",
+          "size_bytes": 592698,
+          "sha256": "9ca313335e243a5fe99603841e6470e13c6228f543a903bb80cc835697950700",
+          "committed_utc": "2026-12-29T23:25:41.352797+00:00"
+        },
+        "pr_20261203_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "pr",
+          "window": "p1",
+          "size_bytes": 592698,
+          "sha256": "4a223f65726c2b821d833e5fd211666fbd99badf127bf0ec1fa1c3819319921c",
+          "committed_utc": "2026-12-29T23:25:39.973048+00:00"
+        },
+        "pr_20261203_p2_Tesserae_TesseraeV6.nc": {
+          "variable": "pr",
+          "window": "p2",
+          "size_bytes": 592698,
+          "sha256": "0ac19de6d46961d563655bd0bd8635a5e46224bfd1925dbc8676f2b64530d5f1",
+          "committed_utc": "2026-12-29T23:25:41.885028+00:00"
+        },
+        "tas_20261203_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "tas",
+          "window": "p1",
+          "size_bytes": 592698,
+          "sha256": "26a7caf7d0066e8844cf30c55ede76770b0202aada9bdc2c01fd79cc048c7715",
+          "committed_utc": "2026-12-29T23:25:38.993525+00:00"
+        },
+        "tas_20261203_p2_Tesserae_TesseraeV6.nc": {
+          "variable": "tas",
+          "window": "p2",
+          "size_bytes": 592698,
+          "sha256": "dd0ad61c3d57b42870624e89c6d7f92487edb2d1452d15e29e281d85d4db76be",
+          "committed_utc": "2026-12-29T23:25:40.955376+00:00"
+        }
+      }
+    },
+    "2026-12-10": {
+      "init_date": "2026-12-10",
+      "model": "TesseraeV6",
+      "reveal_eligible_date": "2027-01-19",
+      "embargo_status": "EMBARGOED_LIVE_ALPHA",
+      "file_count": 9,
+      "week_root_sha256": "3394181b374fffbfcbdf41440aeab293b0542e257df2458d63363025890f9e94",
+      "files": {
+        "MJO_20261210_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "MJO",
+          "window": "p1",
+          "size_bytes": 9736,
+          "sha256": "f2178a2ae49e4cb4d4b2f28b712bfea8adda6294eb9333dbd9220a25860d3187",
+          "committed_utc": "2026-12-29T23:26:00.931957+00:00"
+        },
+        "TS_20261210_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "TS",
+          "window": "p1",
+          "size_bytes": 9312,
+          "sha256": "f6451995d5096612ebc0d016af6d07d24ef76b75a178daddd1f55a67f58fbc42",
+          "committed_utc": "2026-12-29T23:26:04.470557+00:00"
+        },
+        "TS_20261210_p2_Tesserae_TesseraeV6.nc": {
+          "variable": "TS",
+          "window": "p2",
+          "size_bytes": 9312,
+          "sha256": "e790fbd40ed5a061f107213a1e7cd78e3c7dfdd3adab826dd3aa0b1002f9dc8a",
+          "committed_utc": "2026-12-29T23:26:04.547610+00:00"
+        },
+        "mslp_20261210_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "mslp",
+          "window": "p1",
+          "size_bytes": 592698,
+          "sha256": "8b0de1087671718d8244423121c4739b069a4f1d7040daa68d32c7773e9bc035",
+          "committed_utc": "2026-12-29T23:25:57.710089+00:00"
+        },
+        "mslp_20261210_p2_Tesserae_TesseraeV6.nc": {
+          "variable": "mslp",
+          "window": "p2",
+          "size_bytes": 592698,
+          "sha256": "96cd3c14d4857b80fd9e6ae68565257fd7ae1499922cca7fdd9950c17a0eaae1",
+          "committed_utc": "2026-12-29T23:25:59.650430+00:00"
+        },
+        "pr_20261210_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "pr",
+          "window": "p1",
+          "size_bytes": 592698,
+          "sha256": "3d307e88ea08115706c66adf33ca330ab2c15cd15802d809f0d899650719944d",
+          "committed_utc": "2026-12-29T23:25:58.265389+00:00"
+        },
+        "pr_20261210_p2_Tesserae_TesseraeV6.nc": {
+          "variable": "pr",
+          "window": "p2",
+          "size_bytes": 592698,
+          "sha256": "bd59b6f063469a81205fe89239c2ea463cc1a93564ad40e1bfac5da8698a6916",
+          "committed_utc": "2026-12-29T23:26:00.194056+00:00"
+        },
+        "tas_20261210_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "tas",
+          "window": "p1",
+          "size_bytes": 592698,
+          "sha256": "160525f7de22eb9c272512a724e91e002a70ce4be1a921e380a049e53e35ba2f",
+          "committed_utc": "2026-12-29T23:25:57.293324+00:00"
+        },
+        "tas_20261210_p2_Tesserae_TesseraeV6.nc": {
+          "variable": "tas",
+          "window": "p2",
+          "size_bytes": 592698,
+          "sha256": "1bf68aa26a7ef1ee497e653375a5c0779e8bf03ca4cef9fa2a6f7ce56e803c4e",
+          "committed_utc": "2026-12-29T23:25:59.229516+00:00"
+        }
+      }
+    },
+    "2026-12-17": {
+      "init_date": "2026-12-17",
+      "model": "TesseraeV6",
+      "reveal_eligible_date": "2027-01-26",
+      "embargo_status": "EMBARGOED_LIVE_ALPHA",
+      "file_count": 9,
+      "week_root_sha256": "86e522fd4eba51175ef810dabba2de2817f2d49f28fadf429f4adc9bfc5de76d",
+      "files": {
+        "MJO_20261217_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "MJO",
+          "window": "p1",
+          "size_bytes": 9736,
+          "sha256": "74b1f5c58c192ac3e57abb043f93546692c6bf89bd643527f35eeca92b380abe",
+          "committed_utc": "2026-12-29T23:26:22.025944+00:00"
+        },
+        "TS_20261217_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "TS",
+          "window": "p1",
+          "size_bytes": 9312,
+          "sha256": "6ffd1154a96450a580660568bf4d35b3f4fdd2891d9793eb0aa7041ac29c5531",
+          "committed_utc": "2026-12-29T23:26:25.480347+00:00"
+        },
+        "TS_20261217_p2_Tesserae_TesseraeV6.nc": {
+          "variable": "TS",
+          "window": "p2",
+          "size_bytes": 9312,
+          "sha256": "0ec685b5ffe2e156b26b7bab816aee971244262990b9ea75f3674f97a4179bbf",
+          "committed_utc": "2026-12-29T23:26:25.552475+00:00"
+        },
+        "mslp_20261217_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "mslp",
+          "window": "p1",
+          "size_bytes": 592698,
+          "sha256": "773784cd13b5b8c768271c25f40542aac9b547bf99dee708d5c9c2a0df1af400",
+          "committed_utc": "2026-12-29T23:26:18.755205+00:00"
+        },
+        "mslp_20261217_p2_Tesserae_TesseraeV6.nc": {
+          "variable": "mslp",
+          "window": "p2",
+          "size_bytes": 592698,
+          "sha256": "6983a28804427a5853738dedbb7e14f75ee90b33e5bcec75a4b7bb2c1b616fb8",
+          "committed_utc": "2026-12-29T23:26:20.771356+00:00"
+        },
+        "pr_20261217_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "pr",
+          "window": "p1",
+          "size_bytes": 592698,
+          "sha256": "bcfe6c1027f8e396d1a60b7404897d83c858f11d43cc7c08233fb6c3f3e51635",
+          "committed_utc": "2026-12-29T23:26:19.304459+00:00"
+        },
+        "pr_20261217_p2_Tesserae_TesseraeV6.nc": {
+          "variable": "pr",
+          "window": "p2",
+          "size_bytes": 592698,
+          "sha256": "27e00d323042b9ef228ed0866ff727c587c7a542ec7a3794b2b974cf2d6812ba",
+          "committed_utc": "2026-12-29T23:26:21.307731+00:00"
+        },
+        "tas_20261217_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "tas",
+          "window": "p1",
+          "size_bytes": 592698,
+          "sha256": "94c974bfcf7825c505df7799a014052243cbcb441004103fca63fccde08b87aa",
+          "committed_utc": "2026-12-29T23:26:18.338747+00:00"
+        },
+        "tas_20261217_p2_Tesserae_TesseraeV6.nc": {
+          "variable": "tas",
+          "window": "p2",
+          "size_bytes": 592698,
+          "sha256": "7a7aeef95f36e912bfd30bf67903d64e32de5f1cc262fd116e0ffb3920b16a61",
+          "committed_utc": "2026-12-29T23:26:20.376473+00:00"
+        }
+      }
+    },
+    "2026-12-24": {
+      "init_date": "2026-12-24",
+      "model": "TesseraeV6",
+      "reveal_eligible_date": "2027-02-02",
+      "embargo_status": "EMBARGOED_LIVE_ALPHA",
+      "file_count": 9,
+      "week_root_sha256": "55beff81326c2a097efad19811d132d94f970cc1c90506ac2d1f224395d3fe85",
+      "files": {
+        "MJO_20261224_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "MJO",
+          "window": "p1",
+          "size_bytes": 9736,
+          "sha256": "65736ab87a08bae31c278c2e1da63548614ba64cbad8b27a75231faef1d88a38",
+          "committed_utc": "2026-12-29T23:26:41.224652+00:00"
+        },
+        "TS_20261224_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "TS",
+          "window": "p1",
+          "size_bytes": 9312,
+          "sha256": "6cb305009c9c746c2cacc81f99e55125796b4e230c7d874df6f24c91d27752bc",
+          "committed_utc": "2026-12-29T23:26:44.647120+00:00"
+        },
+        "TS_20261224_p2_Tesserae_TesseraeV6.nc": {
+          "variable": "TS",
+          "window": "p2",
+          "size_bytes": 9312,
+          "sha256": "7a2ec050ff6d24457cb8a3d67d4075ada47233839cd07131dfea08ccc2e53628",
+          "committed_utc": "2026-12-29T23:26:44.706110+00:00"
+        },
+        "mslp_20261224_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "mslp",
+          "window": "p1",
+          "size_bytes": 592698,
+          "sha256": "cfbc7ed676126c498ddbcf57434e417bbf2ef1be86d4317d874426b5410f06fe",
+          "committed_utc": "2026-12-29T23:26:37.794427+00:00"
+        },
+        "mslp_20261224_p2_Tesserae_TesseraeV6.nc": {
+          "variable": "mslp",
+          "window": "p2",
+          "size_bytes": 592698,
+          "sha256": "3359203ca8b0fa17c4680867271b75045f049ecc0879754fc5daabfdc0d3c5c5",
+          "committed_utc": "2026-12-29T23:26:39.935611+00:00"
+        },
+        "pr_20261224_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "pr",
+          "window": "p1",
+          "size_bytes": 592698,
+          "sha256": "604d6c6be1a4da545409e9fe9bbbc5b0cd5623e7d75f7630aa30bf6638e31b3f",
+          "committed_utc": "2026-12-29T23:26:38.406479+00:00"
+        },
+        "pr_20261224_p2_Tesserae_TesseraeV6.nc": {
+          "variable": "pr",
+          "window": "p2",
+          "size_bytes": 592698,
+          "sha256": "1c9a38c070ee58f369ff5dc5b725e93c8aa3a5e3b3c0406e25cf5250dda8c6cb",
+          "committed_utc": "2026-12-29T23:26:40.521430+00:00"
+        },
+        "tas_20261224_p1_Tesserae_TesseraeV6.nc": {
+          "variable": "tas",
+          "window": "p1",
+          "size_bytes": 592698,
+          "sha256": "bcfbb13ac6d0cd39feb4531095f6933f816af47ff215a92ed503576b824fbc16",
+          "committed_utc": "2026-12-29T23:26:37.314195+00:00"
+        },
+        "tas_20261224_p2_Tesserae_TesseraeV6.nc": {
+          "variable": "tas",
+          "window": "p2",
+          "size_bytes": 592698,
+          "sha256": "f35cb3c0958fa0845aa384665331176f3c2db5fb239936090bbfa24cb06f703d",
+          "committed_utc": "2026-12-29T23:26:39.491932+00:00"
+        }
+      }
+    }
+  }
+}
